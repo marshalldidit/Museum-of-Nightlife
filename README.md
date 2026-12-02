@@ -29,6 +29,8 @@ Open the printed URL (default http://localhost:5173) in a desktop browser. Chrom
 | `npm run typecheck` | TypeScript only |
 | `npm run generate:audio` | Re-render the two placeholder music loops into `public/assets/audio/` |
 
+**Live build:** https://marshalldidit.github.io/Museum-of-Nightlife/ (append `?debug` for diagnostics). `.github/workflows/deploy-pages.yml` builds and deploys it on every push to `main` or `claude/practical-dirac-p4shp0`, and it can also be run by hand from the Actions tab. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Asset paths are relative (`base: './'` in `vite.config.ts`, `asset()` in `src/data/exhibits.ts`), so the same build works locally and under the Pages subpath.
+
 Debug panel: press <kbd>`</kbd> (backtick) in the museum, or open the page with `?debug` (e.g. `http://localhost:5173/?debug`).
 
 ---

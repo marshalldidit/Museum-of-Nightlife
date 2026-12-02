@@ -1,5 +1,8 @@
 import type { Exhibit } from './types';
 
+/** Resolve a file in /public against the deploy base (works locally and on GitHub Pages). */
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 /**
  * Phase 0 exhibits.
  *
@@ -25,7 +28,7 @@ export const exhibits: Exhibit[] = [
     artifact: {
       id: 'studio-54-flyer',
       title: 'Party flyer (placeholder)',
-      imageUrl: '/assets/images/studio54-placeholder.svg',
+      imageUrl: asset('assets/images/studio54-placeholder.svg'),
       altText:
         'Placeholder flyer: gold sunburst rays and concentric rings on black, ' +
         'with the words "Studio 54 — late 1970s — disco and funk" and a banner ' +
@@ -37,7 +40,7 @@ export const exhibits: Exhibit[] = [
     audio: {
       id: 'studio-54-loop',
       title: 'Disco-inspired placeholder loop',
-      audioUrl: '/assets/audio/studio54-placeholder.wav',
+      audioUrl: asset('assets/audio/studio54-placeholder.wav'),
       genre: 'Disco / funk (inspired)',
       loop: true,
       defaultGain: 0.75,
@@ -70,7 +73,7 @@ export const exhibits: Exhibit[] = [
     artifact: {
       id: 'limelight-flyer',
       title: 'Party flyer (placeholder)',
-      imageUrl: '/assets/images/limelight-placeholder.svg',
+      imageUrl: asset('assets/images/limelight-placeholder.svg'),
       altText:
         'Placeholder flyer: a pointed gothic arch window with red, violet and green ' +
         'panes on black, with the words "Limelight — 1990s — techno and house" and a ' +
@@ -82,7 +85,7 @@ export const exhibits: Exhibit[] = [
     audio: {
       id: 'limelight-loop',
       title: 'Techno-inspired placeholder loop',
-      audioUrl: '/assets/audio/limelight-placeholder.wav',
+      audioUrl: asset('assets/audio/limelight-placeholder.wav'),
       genre: 'Techno / house (inspired)',
       loop: true,
       defaultGain: 0.7,
